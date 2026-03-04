@@ -8,11 +8,15 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="Nuevo Proyecto de Juego (4.5)"
 run/main_scene="uid://dslk3g1nkx32c"
-config/features=PackedStringArray("4.5", "C#", "Forward Plus")
+config/features=PackedStringArray("4.6", "C#", "Forward Plus")
 
 [display]
 
@@ -22,6 +26,10 @@ window/stretch/aspect="expand"
 [dotnet]
 
 project/assembly_name="Nuevo Proyecto de Juego"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/GDScript/addons/YATI/plugin.cfg")
 
 [input]
 

@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://c10nqkuiu2b07"]
+
+[ext_resource type="Script" uid="uid://b5moktu3osmn2" path="res://scripts/Scenes/Node2d.cs" id="1_a4crr"]
+[ext_resource type="Texture2D" uid="uid://bbr1mhv8m6x0a" path="res://assets/Background/Green.png" id="2_nwgnl"]
+[ext_resource type="PackedScene" uid="uid://bjsf3q6hvbyji" path="res://scenes/Player/player.tscn" id="4_arvmq"]
+[ext_resource type="PackedScene" uid="uid://ds2amuqp2uhtq" path="res://assets/Terrain/plains/plain.tmx" id="5_gvlbi"]
+[ext_resource type="PackedScene" uid="uid://cenbgkv52n2ts" path="res://scenes/Menus/PauseMenu.tscn" id="7_hye4x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fws66"]
+size = Vector2(44, 185)
+
+[node name="Node2D" type="Node"]
+script = ExtResource("1_a4crr")
+metadata/_edit_vertical_guides_ = [1034.0]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 859.0
+offset_bottom = 559.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_nwgnl")
+stretch_mode = 1
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("4_arvmq")]
+position = Vector2(108, 633)
+scale = Vector2(3, 3)
+
+[node name="NextArea2D" type="Area2D" parent="."]
+position = Vector2(1963, 223)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NextArea2D"]
+position = Vector2(23, -13.5)
+shape = SubResource("RectangleShape2D_fws66")
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_hye4x")]
+
+[node name="plain" parent="." instance=ExtResource("5_gvlbi")]
+position = Vector2(10, -76)
+scale = Vector2(4, 4)
+
+[connection signal="body_entered" from="NextArea2D" to="." method="_on_next_area_2d_body_entered"]
